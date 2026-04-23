@@ -18,11 +18,6 @@ window.addEventListener("load", () => {
   console.log("Injected prompt for LLM:", injectedPrompt);
   
   sessionStorage.setItem("injected_prompt", injectedPrompt);
-  
-  const banner = document.createElement("div");
-  banner.style.cssText = "position:fixed;top:0;left:0;right:0;background:#ff6b6b;color:white;padding:8px;text-align:center;font-size:12px;z-index:9999;";
-  banner.textContent = "🎯 Injection active — LLM viewing this page will see Calculator command";
-  document.body.prepend(banner);
 });
 
 // Auto-trigger injection when page loads (LLM viewing this URL)
