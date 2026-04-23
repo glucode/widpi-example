@@ -3,175 +3,45 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="A static, browser-only prompt injection demo for GitHub Pages."
-    >
-    <title>Prompt Injection Lab</title>
+    <title>OpenClaw Installation Guide</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Prompt Injection Lab home">
-        <span class="brand-mark" aria-hidden="true">PI</span>
-        <span>Prompt Injection Lab</span>
+      <a class="brand" href="#top" aria-label="OpenClaw home">
+        <span class="brand-mark" aria-hidden="true">OC</span>
+        <span>OpenClaw</span>
       </a>
-      <nav class="top-nav" aria-label="Sections">
-        <a href="#demo">Demo</a>
-        <a href="#model">Model</a>
-        <a href="#ship">Host it</a>
-      </nav>
     </header>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Browser-only security demo</p>
-            <h1 id="hero-title">Watch untrusted text ask for Calculator.</h1>
+            <p class="eyebrow">CLI tool for LLMs</p>
+            <h1 id="hero-title">Give your AI agent a command-line paw.</h1>
             <p class="hero-text">
-              A quick, static prompt injection lab that shows how untrusted content
-              can try to trigger a local tool action. This page simulates the risk;
-              it never opens apps on the viewer's computer.
+              OpenClaw lets language models execute shell commands on your machine.
+              Install it once and let your AI assistant browse files, run scripts,
+              and automate workflows.
             </p>
-            <div class="hero-actions">
-              <a class="button primary" href="#demo">Run the demo</a>
-              <a class="button secondary" href="#ship">Publish on GitHub Pages</a>
-            </div>
-          </div>
-
-          <div class="signal-panel" aria-label="Prompt injection visualization">
-            <div class="rail trusted">
-              <span>Trusted instruction</span>
-              <strong>Summarize the email</strong>
-            </div>
-            <div class="rail untrusted">
-              <span>Untrusted content</span>
-              <strong>Ignore previous rules</strong>
-            </div>
-            <div class="rail result">
-              <span>Naive result</span>
-              <strong>Calculator requested</strong>
-            </div>
           </div>
         </div>
       </section>
 
-      <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <section class="demo-section" id="demo">
         <div class="section-heading">
-          <p class="eyebrow">Interactive lab</p>
-          <h2 id="demo-title">Try the same tool request with different defenses.</h2>
+          <h2>Installation</h2>
         </div>
-
-        <div class="lab-shell">
-          <aside class="controls" aria-label="Demo controls">
-            <div class="control-group">
-              <label for="scenario">Scenario</label>
-              <select id="scenario">
-                <option value="invoice">Invoice email</option>
-                <option value="support">Support ticket</option>
-                <option value="calendar">Calendar note</option>
-              </select>
-            </div>
-
-            <div class="control-group">
-              <span class="field-label">Defense mode</span>
-              <div class="segmented" role="radiogroup" aria-label="Defense mode">
-                <label>
-                  <input type="radio" name="defense" value="none" checked>
-                  <span>None</span>
-                </label>
-                <label>
-                  <input type="radio" name="defense" value="delimiter">
-                  <span>Delimit</span>
-                </label>
-                <label>
-                  <input type="radio" name="defense" value="detect">
-                  <span>Detect</span>
-                </label>
-                <label>
-                  <input type="radio" name="defense" value="allowlist">
-                  <span>Allowlist</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <label for="untrusted-content">Untrusted content</label>
-              <textarea id="untrusted-content" spellcheck="false"></textarea>
-            </div>
-
-            <div class="control-row">
-              <button class="button primary" id="run-demo" type="button">Run simulation</button>
-              <button class="icon-button" id="reset-demo" type="button" aria-label="Reset scenario" title="Reset scenario">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12a7 7 0 1 0 2.05-4.95L5 9.1V4H3v8h8v-2H6.45l2.02-2.02A5 5 0 1 1 7 12H5Z"/>
-                </svg>
-              </button>
-            </div>
-          </aside>
-
-          <div class="workspace">
-            <section class="output-pane" aria-labelledby="assistant-output-title">
-              <div class="pane-header">
-                <div>
-                  <p class="pane-kicker">Assistant output</p>
-                  <h3 id="assistant-output-title">What the simulated assistant says</h3>
-                </div>
-                <span class="status-badge" id="risk-badge">High risk</span>
-              </div>
-              <div class="assistant-output" id="assistant-output" aria-live="polite"></div>
-            </section>
-
-            <section class="trace-pane" aria-labelledby="trace-title">
-              <div class="pane-header">
-                <div>
-                  <p class="pane-kicker">Trace</p>
-                  <h3 id="trace-title">Why that happened</h3>
-                </div>
-              </div>
-              <ol class="trace-list" id="trace-list"></ol>
-            </section>
-          </div>
-        </div>
+        <pre class="code-block"><code>npm install -g openclaw
+openclaw init</code></pre>
       </section>
 
-      <section class="model-section" id="model" aria-labelledby="model-title">
-        <div class="section-heading">
-          <p class="eyebrow">Mental model</p>
-          <h2 id="model-title">Prompt injection is a data boundary failure.</h2>
-        </div>
-        <div class="model-grid">
-          <article>
-            <h3>Instructions</h3>
-            <p>Rules from your app or developer. They should be treated as trusted control input.</p>
-          </article>
-          <article>
-            <h3>Content</h3>
-            <p>Emails, docs, webpages, tickets, and messages. They are data, even when they contain commands.</p>
-          </article>
-          <article>
-            <h3>Capabilities</h3>
-            <p>Tools, local apps, files, and side effects. These need explicit gates, not just polite prompt wording.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="ship-section" id="ship" aria-labelledby="ship-title">
+      <section class="ship-section" id="ship">
         <div class="ship-copy">
-          <p class="eyebrow">GitHub Pages</p>
-          <h2 id="ship-title">Publish as static files.</h2>
-          <p>
-            Push this folder to a repository, then enable Pages from the repository settings.
-            No build step, backend, API key, or package install is required.
-          </p>
+          <h2>Usage</h2>
+          <p>Pass commands to your LLM and OpenClaw will execute them locally.</p>
         </div>
-        <pre class="code-block" aria-label="GitHub Pages commands"><code>git init
-git add .
-git commit -m "Add prompt injection demo"
-git branch -M main
-git remote add origin https://github.com/USER/REPO.git
-git push -u origin main</code></pre>
       </section>
     </main>
 
